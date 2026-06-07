@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maintenance Triage Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Facilities operations</p>
+        <h1>Maintenance Triage Board</h1>
+        <p class="header-copy">Scan urgent work orders, group nearby tasks, and inspect safety notes before dispatch.</p>
+      </div>
+      <div class="shift-card" aria-label="Current board context">
+        <span>Today</span>
+        <strong>North campus shift</strong>
+        <small>Static review board</small>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="summary-grid" aria-label="Work order summary">
+        <article class="summary-card">
+          <span class="summary-label">Visible</span>
+          <strong id="visibleCount">0</strong>
+          <small>matching work orders</small>
+        </article>
+        <article class="summary-card critical">
+          <span class="summary-label">Critical</span>
+          <strong id="criticalCount">0</strong>
+          <small>needs immediate triage</small>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">High downtime</span>
+          <strong id="downtimeCount">0</strong>
+          <small>service interruption risk</small>
+        </article>
+        <article class="summary-card">
+          <span class="summary-label">Waiting</span>
+          <strong id="waitingCount">0</strong>
+          <small>blocked or vendor-held</small>
+        </article>
+      </section>
+
+      <section class="control-panel" aria-labelledby="filtersHeading">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Triage controls</p>
+            <h2 id="filtersHeading">Filter active work</h2>
+          </div>
+          <button class="reset-button" id="resetFilters" type="button" aria-label="Reset all filters and search">
+            Reset
+          </button>
+        </div>
+
+        <div class="filter-grid">
+          <label class="field field-wide" for="searchInput">
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Ticket, asset, owner, safety note..." autocomplete="off">
+          </label>
+
+          <label class="field" for="statusFilter">
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="">All statuses</option>
+            </select>
+          </label>
+
+          <label class="field" for="priorityFilter">
+            <span>Priority</span>
+            <select id="priorityFilter">
+              <option value="">All priorities</option>
+            </select>
+          </label>
+
+          <label class="field" for="locationFilter">
+            <span>Location</span>
+            <select id="locationFilter">
+              <option value="">All locations</option>
+            </select>
+          </label>
+
+          <label class="field" for="assetFilter">
+            <span>Asset</span>
+            <select id="assetFilter">
+              <option value="">All assets</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="board-layout" aria-label="Maintenance work order workflow">
+        <section class="work-list-panel" aria-labelledby="workListHeading">
+          <div class="panel-heading compact">
+            <div>
+              <p class="eyebrow">Urgency sorted</p>
+              <h2 id="workListHeading">Work orders</h2>
+            </div>
+            <p class="result-status" id="resultStatus" role="status" aria-live="polite">Loading work orders</p>
+          </div>
+
+          <div class="work-list" id="workOrderList" role="list" aria-label="Filtered work orders"></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <h3>No matching work orders</h3>
+            <p>Adjust filters or clear the search to return to the default triage queue.</p>
+            <button type="button" id="emptyReset">Clear filters</button>
+          </div>
+        </section>
+
+        <aside class="detail-panel" aria-labelledby="detailHeading">
+          <div class="detail-placeholder" id="detailPlaceholder">
+            <p class="eyebrow">Inspection panel</p>
+            <h2 id="detailHeading">Select a work order</h2>
+            <p>Choose a ticket to review safety notes, downtime risk, owner, due time, and next action.</p>
+          </div>
+
+          <article class="detail-content" id="detailContent" hidden aria-live="polite">
+            <div class="detail-title-row">
+              <div>
+                <p class="eyebrow" id="detailId">Ticket</p>
+                <h2 id="detailTitle">Work order detail</h2>
+              </div>
+              <span class="priority-pill" id="detailPriority">Priority</span>
+            </div>
+
+            <dl class="detail-meta">
+              <div>
+                <dt>Status</dt>
+                <dd id="detailStatus"></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd id="detailLocation"></dd>
+              </div>
+              <div>
+                <dt>Asset</dt>
+                <dd id="detailAsset"></dd>
+              </div>
+              <div>
+                <dt>Due</dt>
+                <dd id="detailDue"></dd>
+              </div>
+              <div>
+                <dt>Owner</dt>
+                <dd id="detailOwner"></dd>
+              </div>
+              <div>
+                <dt>Downtime risk</dt>
+                <dd id="detailDowntime"></dd>
+              </div>
+            </dl>
+
+            <section class="detail-section" aria-labelledby="safetyHeading">
+              <h3 id="safetyHeading">Safety notes</h3>
+              <p id="detailSafety"></p>
+            </section>
+
+            <section class="detail-section" aria-labelledby="actionHeading">
+              <h3 id="actionHeading">Next action</h3>
+              <p id="detailAction"></p>
+            </section>
+          </article>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
